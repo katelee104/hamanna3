@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>하루만나 시즌3 통독완주 등록(방장용)</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="하루만나3">
+<style>
+  html, body { margin: 0; height: 100%; background: #f5f6f8; color: #1f2430;
+    font-family: "Segoe UI", "Malgun Gothic", "맑은 고딕", sans-serif; }
+  body { display: flex; flex-direction: column; height: 100dvh; padding-top: env(safe-area-inset-top); box-sizing: border-box; }
+  header { background: #fff; border-bottom: 1px solid #e1e4ea; padding: 10px 14px; font-size: 15px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  #install { font: inherit; font-size: 13px; padding: 6px 10px; border: 0; border-radius: 8px; background: #2b5cb8; color: #fff; white-space: nowrap; }
+  iframe { flex: 1; width: 100%; border: 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <span>하루만나 시즌3 통독완주 등록(방장용)</span>
+  <button id="install" hidden>앱 설치</button>
+</header>
+<iframe title="통독완주 등록" src="https://script.google.com/macros/s/AKfycbyA0N-7ys2OekyfDhEDGw3boFGLGaEjUzqF4utCiNyVfWtjc9LS6agsVmrCEjB3cn_4lQ/exec"></iframe>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+var install = document.getElementById('install');
+var promptEvent = null;
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault();
+  promptEvent = e;
+  install.hidden = false;
+});
+install.onclick = function () {
+  if (!promptEvent) return;
+  promptEvent.prompt();
+  promptEvent = null;
+  install.hidden = true;
+};
+window.addEventListener('appinstalled', function () { install.hidden = true; });
+</script>
+</body>
+</html>
